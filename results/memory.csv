@@ -1,0 +1,4 @@
+stack,peak_rss_mb_baseline_median,peak_rss_mb_long_input_median,peak_rss_mb_baseline_max,peak_rss_mb_long_input_max
+cpu_q4,2825.0,2927.0,3802.0,3576.0
+gpu_q4,2499.0,2501.0,2515.0,2523.0
+gpu_q8,3580.0,3581.0,3702.0,3585.0

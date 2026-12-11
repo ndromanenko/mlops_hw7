@@ -1,0 +1,3 @@
+name: gpu_q8
+model: ~/models/qwen2.5-3b-instruct-q8_0.gguf
+args: [-ngl, 999]

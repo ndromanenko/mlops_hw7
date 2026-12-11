@@ -1,0 +1,32 @@
+defaults:
+  - stack: gpu_q4
+  - _self_
+
+server:
+  host: 127.0.0.1
+  port: 8089
+  args: [-c, 12288, -np, 3, -t, 4, -fa, "on", --cache-ram, 0, --no-kv-unified]
+
+template:
+  prefix: "<|im_start|>system\nТы — полезный ассистент.<|im_end|>\n<|im_start|>user\n"
+  suffix: "<|im_end|>\n<|im_start|>assistant\n"
+
+experiments:
+  baseline: {prompt: short, n_in: 100,  n_out: 128, conc: 1}
+  long_input: {prompt: long,  n_in: 3000, n_out: 128, conc: 1}
+  long_output: {prompt: short, n_in: 100,  n_out: 512, conc: 1}
+  concurrency_2: {prompt: short, n_in: 100,  n_out: 128, conc: 2}
+  concurrency_3: {prompt: short, n_in: 100,  n_out: 128, conc: 3}
+
+cache: {prompt: long, n_in: 3000, n_out: 128, requests: 3, rounds: 3}
+
+repeats: 5
+warmup: 2
+
+sampling: {temperature: 0, top_k: 1, seed: 42, ignore_eos: true}
+
+hydra:
+  run: {dir: "results/${stack.name}"}
+  sweep: {dir: results, subdir: "${stack.name}"}
+  job: {chdir: false}
+  job_logging: {handlers: {file: {mode: w}}}  # overwrite bench.log on rerun
